@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Everyday Supply | Home & Lifestyle</title>
+    <link rel="stylesheet" href="fixed.css" />
+  </head>
+  <body>
+    <!-- Skip link -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <nav class="brand-bar" aria-label="Primary">
+        <a class="brand" href="#home" aria-current="page">
+          Everyday Supply
+        </a>
+
+        <ul class="nav-right">
+          <li><a class="nav-link" href="#new">New</a></li>
+          <li><a class="nav-link" href="#kitchen">Kitchen</a></li>
+          <li><a class="nav-link" href="#bath">Bath</a></li>
+          <li><a class="nav-link" href="#outdoor">Outdoor</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero" id="home">
+        <!-- Proper page-level heading -->
+        <h1 class="hero-text">Refresh your everyday</h1>
+        <p class="tagline">Simple goods, made well.</p>
+
+        <!-- Real button (as link) -->
+        <a class="btn cta" href="#new">Shop weekly deals</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- Layout now uses CSS, not table -->
+      <section
+        aria-labelledby="new-title"
+        class="container layout-two-column"
+      >
+        <div>
+          <h2 id="new-title">Trending this week</h2>
+
+          <figure class="hero-figure">
+            <img
+              src="img/shelf.jpg"
+              width="480"
+              height="320"
+              alt="Wooden kitchen shelf with neatly arranged jars and containers"
+            />
+            <figcaption class="visually-hidden">
+              Lifestyle photo of organized kitchen storage
+            </figcaption>
+          </figure>
+
+          <p class="status">
+            <span class="status-label">Warehouse status:</span>
+            <span
+              class="dot dot-delayed"
+              aria-hidden="true"
+            ></span>
+            <span class="status-text">Delays before Christmas expected</span>
+          </p>
+
+          <p class="muted small">
+            We’re working hard to get your orders out on time.
+          </p>
+        </div>
+
+        <div>
+          <section aria-labelledby="kitchen-title">
+            <h2 id="kitchen-title">Kitchen bestsellers</h2>
+
+            <ul class="product-grid">
+              <li class="product-card">
+                <img
+                  src="img/glassware.jpg"
+                  class="p-img"
+                  width="200"
+                  height="140"
+                  alt="Set of six champagne flutes on a wooden table"
+                />
+                <h3 class="p-name">Champagne Flutes</h3>
+                <p class="price">
+                  <span class="old" aria-label="Old price">€39</span>
+                  <span class="new" aria-label="Current price">€29</span>
+                </p>
+                <button
+                  class="btn add"
+                  type="button"
+                  data-product="Champagne Flutes"
+                  aria-label="Add Champagne Flutes, 29 euros, to cart"
+                >
+                  Add to cart
+                </button>
+              </li>
+
+              <li class="product-card">
+                <img
+                  src="img/knife.jpg"
+                  class="p-img"
+                  width="200"
+                  height="140"
+                  alt="Stainless steel chef’s knife with a black handle on a chopping board"
+                />
+                <h3 class="p-name">Chef’s Knife</h3>
+                <p class="price">
+                  <span class="new" aria-label="Price">€59</span>
+                </p>
+                <button
+                  class="btn add"
+                  type="button"
+                  data-product="Chef’s Knife"
+                  aria-label="Add Chef’s Knife, 59 euros, to cart"
+                >
+                  Add to cart
+                </button>
+              </li>
+
+              <li class="product-card">
+                <img
+                  src="img/mug.jpg"
+                  class="p-img"
+                  width="200"
+                  height="140"
+                  alt="Cream stoneware mug with a speckled finish"
+                />
+                <h3 class="p-name">Stoneware Mug</h3>
+                <p class="price">
+                  <span class="new" aria-label="Price">€12</span>
+                </p>
+                <button
+                  class="btn add"
+                  type="button"
+                  data-product="Stoneware Mug"
+                  aria-label="Add Stoneware Mug, 12 euros, to cart"
+                >
+                  Add to cart
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Newsletter section with proper labels -->
+          <section aria-labelledby="newsletter-title" id="bath">
+            <h2 id="newsletter-title">Get the newsletter</h2>
+
+            <form id="signup" novalidate>
+              <div
+                id="form-status"
+                class="visually-hidden"
+                role="status"
+                aria-live="polite"
+              ></div>
+
+              <div class="field">
+                <label for="name">
+                  Full name <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  aria-describedby="name-help"
+                />
+                <p id="name-help" class="help">
+                  Enter your first and last name.
+                </p>
+                <p id="name-error" class="error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="email">
+                  Email <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  aria-describedby="email-help"
+                />
+                <p id="email-help" class="help">
+                  We’ll only send occasional updates.
+                </p>
+                <p id="email-error" class="error" role="alert" hidden></p>
+              </div>
+
+              <button class="btn" type="submit">Subscribe</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section class="container" aria-labelledby="outdoor-title" id="outdoor">
+        <h2 id="outdoor-title">Outdoor &amp; Garden</h2>
+        <p class="muted">
+          Planters, watering cans, and outdoor textiles.
+        </p>
+      </section>
+
+      <section class="container" aria-labelledby="contact-title" id="contact">
+        <h2 id="contact-title">Contact</h2>
+        <p>
+          Email us at
+          <a href="mailto:support@everydaysupply.example">
+            support@everydaysupply.example
+          </a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      © 2025 Everyday Supply · <a href="#">Terms</a> · <a href="#">Privacy</a>
+    </footer>
+
+    <script>
+      const cartStatus = document.getElementById("form-status");
+
+      document.querySelectorAll(".btn.add").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const name = btn.dataset.product;
+          cartStatus.textContent = `${name} added to cart.`;
+        });
+      });
+
+      const form = document.getElementById("signup");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let ok = true;
+
+        const name = document.getElementById("name");
+        const email = document.getElementById("email");
+        const nameErr = document.getElementById("name-error");
+        const emailErr = document.getElementById("email-error");
+        const srStatus = document.getElementById("form-status");
+
+        if (!name.value.trim()) {
+          name.setAttribute("aria-invalid", "true");
+          nameErr.hidden = false;
+          nameErr.textContent = "Please enter your name.";
+          ok = false;
+        } else {
+          name.removeAttribute("aria-invalid");
+          nameErr.hidden = true;
+          nameErr.textContent = "";
+        }
+
+        const pattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+        if (!email.value.trim()) {
+          email.setAttribute("aria-invalid", "true");
+          emailErr.hidden = false;
+          emailErr.textContent = "Please enter your email.";
+          ok = false;
+        } else if (!pattern.test(email.value)) {
+          email.setAttribute("aria-invalid", "true");
+          emailErr.hidden = false;
+          emailErr.textContent = "Please enter a valid email address.";
+          ok = false;
+        } else {
+          email.removeAttribute("aria-invalid");
+          emailErr.hidden = true;
+          emailErr.textContent = "";
+        }
+
+        srStatus.textContent = ok
+          ? "Subscription successful."
+          : "Please fix the indicated errors.";
+
+        if (ok) form.reset();
+      });
+    </script>
+  </body>
+</html>
