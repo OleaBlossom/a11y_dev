@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- A11y TODO (Extras: Language): Add lang="en" (or appropriate) on <html> so screen readers use the correct language. -->
 <!-- Intentionally missing lang attribute -->
 <html>
   <head>
@@ -8,33 +9,39 @@
     <link rel="stylesheet" href="broken.css" />
   </head>
   <body>
+    <!-- A11y TODO (Extras: Skip link): Add a “Skip to main content” link before the header so keyboard users can jump past navigation. -->
     <!-- No skip link on purpose -->
 
     <header class="site-header">
       <nav class="brand-bar">
         <div class="brand">Everyday Supply</div>
 
+        <!-- A11y TODO (Semantic HTML + Keyboard): Replace span + onclick with real <a href="#…"> links so they’re focusable and announced as links. -->
         <!-- Intentionally NOT real links; spans with onclick -->
         <div class="nav-right">
           <span class="nav-link" onclick="location.hash='#new'">New</span>
-          <span class="nav-link" onclick="location.hash='#kitchen'"
-            >Kitchen</span
-          >
+          <span class="nav-link" onclick="location.hash='#kitchen'">
+            Kitchen
+          </span>
           <span class="nav-link" onclick="location.hash='#bath'">Bath</span>
-          <span class="nav-link" onclick="location.hash='#outdoor'"
-            >Outdoor</span
-          >
-          <span class="nav-link" onclick="location.hash='#contact'"
-            >Contact</span
-          >
+          <span class="nav-link" onclick="location.hash='#outdoor'">
+            Outdoor
+          </span>
+          <span class="nav-link" onclick="location.hash='#contact'">
+            Contact
+          </span>
         </div>
       </nav>
 
       <div class="hero" id="home">
+        <!-- A11y TODO (Headings): Use a single page-level <h1> here and adjust the rest of the heading levels accordingly. -->
         <!-- Intentionally no page-level h1 -->
         <h2 class="hero-text">Refresh your everyday</h2>
+
+        <!-- A11y TODO (Color & Contrast): Ensure this tagline color has enough contrast against the hero background. -->
         <p class="tagline muted">Simple goods, made well.</p>
 
+        <!-- A11y TODO (Semantic HTML + Keyboard): Replace this div+role with a real <button> or <a> and handle Enter/Space via native behavior (no extra ARIA needed). -->
         <!-- Fake button: div + role, mouse-only -->
         <div
           class="fake-btn"
@@ -46,16 +53,20 @@
       </div>
     </header>
 
+    <!-- A11y TODO (Extras: Layout): Avoid using <table> for layout; replace with semantic containers (<main>, <section>, <div>) and CSS layout. -->
     <!-- Intentionally using a table for layout -->
     <table class="layout">
       <tr>
         <td>
+          <!-- A11y TODO (Headings): This section title should be a semantic heading (<h2> or <h3>) instead of a styled <div>. -->
           <!-- Visual heading, but not a real h* element -->
           <div class="section-title" id="new">Trending this week</div>
 
+          <!-- A11y TODO (Alt text): Add alt="…" describing this image, or alt="" if it’s purely decorative so screen readers skip it. -->
           <!-- Image with NO alt text -->
           <img src="img/shelf.jpg" width="480" height="320" />
 
+          <!-- A11y TODO (Color + ARIA): Don’t rely on color alone. Add a text label and/or aria-label/aria-describedby so the status is announced, e.g. aria-label="Warehouse status: delayed". -->
           <!-- Color-only status indicator -->
           <p class="status">
             Warehouse status:
@@ -68,11 +79,13 @@
         </td>
 
         <td>
+          <!-- A11y TODO (Headings): Turn this into a real heading (<h2>/<h3>) so the section appears in the heading outline. -->
           <!-- Visual section title again -->
           <div class="section-title" id="kitchen">Kitchen bestsellers</div>
 
           <ul class="product-grid">
             <li class="product-card">
+              <!-- A11y TODO (Alt text): Add alt text describing the product, e.g. alt="Set of six champagne flutes". -->
               <!-- Product image without alt -->
               <img
                 src="img/glassware.jpg"
@@ -80,53 +93,71 @@
                 width="200"
                 height="140"
               />
+              <!-- A11y TODO (Headings): Check heading levels so product titles fit logically under the page’s heading structure. -->
               <!-- Heading level jump is intentional: first heading on page is h2, now h3 in a card -->
               <h3 class="p-name">Champagne Flutes</h3>
+
+              <!-- A11y TODO (ARIA: price meaning): Consider using aria-label on the spans, e.g. aria-label="Old price 39 euros" and aria-label="Current price 29 euros", so the price meaning is clear. -->
               <p class="price">
                 <span class="old">€39</span>
                 <span class="new">€29</span>
               </p>
+
+              <!-- A11y TODO (Controls + ARIA): Replace this tiny icon link with a <button> and add aria-label="Add Champagne Flutes to cart" so the action is clear. -->
               <!-- Icon-only + unclear purpose -->
               <a href="#" class="icon-btn" title="Add">+</a>
             </li>
 
             <li class="product-card">
+              <!-- A11y TODO (Alt text): Add alt text describing this product, e.g. alt="Stainless steel chef’s knife". -->
               <img src="img/knife.jpg" class="p-img" width="200" height="140" />
               <h3 class="p-name">Chef’s Knife</h3>
+              <!-- A11y TODO (ARIA: price meaning): Add aria-label, e.g. aria-label="Price 59 euros" on the span for clearer announcements. -->
               <p class="price">
                 <span class="new">€59</span>
               </p>
+              <!-- A11y TODO (Controls + ARIA): Same as above—use a real button with aria-label="Add Chef’s Knife to cart". -->
               <a href="#" class="icon-btn" title="Add">+</a>
             </li>
 
             <li class="product-card">
+              <!-- A11y TODO (Alt text): Add alt text describing this mug, e.g. alt="Cream stoneware mug with speckled finish". -->
               <img src="img/mug.jpg" class="p-img" width="200" height="140" />
               <h3 class="p-name">Stoneware Mug</h3>
+              <!-- A11y TODO (ARIA: price meaning): As above, aria-label can clarify e.g. aria-label="Price 12 euros". -->
               <p class="price">
                 <span class="new">€12</span>
               </p>
+              <!-- A11y TODO (Controls + ARIA): Same pattern—button + aria-label="Add Stoneware Mug to cart". -->
               <a href="#" class="icon-btn" title="Add">+</a>
             </li>
           </ul>
 
+          <!-- A11y TODO (Headings): Make this a heading (<h2>/<h3>) instead of a generic div so it’s discoverable. -->
           <!-- Newsletter section: placeholder-as-label, no proper labels -->
           <div class="section-title" id="bath">Get the newsletter</div>
 
           <form id="signup" novalidate>
+            <!-- A11y TODO (ARIA live region): Add aria-live="polite" or role="alert" here so screen readers announce changes to this message. -->
             <!-- Error text will be visual only, no aria-live -->
             <div id="errors" class="error"></div>
 
             <div class="field">
+              <!-- A11y TODO (Form labels): Replace this <div> with <label for="name">Full name</label> so the field has a programmatic label. -->
               <div>Full name <span class="req">*</span></div>
+              <!-- A11y TODO (Labels + Required + ARIA): Add id="name" and use required + aria-required="true" on the input; don’t rely on placeholder as the label. -->
               <!-- No label; placeholder used instead -->
               <input type="text" placeholder="Jane Smith" name="name" />
             </div>
 
             <div class="field">
+              <!-- A11y TODO (Form labels): Use <label for="email">Email</label> instead of plain text. -->
               <div>Email <span class="req">*</span></div>
+              <!-- A11y TODO (Type + ARIA): Use type="email", required, aria-required="true", and connect help/error text via aria-describedby="…". -->
               <input type="text" placeholder="jane@example.com" name="email" />
             </div>
 
+            <!-- A11y TODO (Semantic submit + Keyboard + ARIA): Replace this with <button type="submit">Submit</button>; then use aria-invalid="true" on invalid fields and aria-live on the status area. -->
             <!-- Fake submit: div with role, not keyboard operable -->
             <div
               class="fake-btn small"
@@ -140,11 +171,13 @@
       </tr>
     </table>
 
+    <!-- A11y TODO (Headings): Avoid jumping to <h5>; use a logical sequence (e.g. <h2>, <h3>) that matches the page structure. -->
     <!-- Intentional heading jump -->
     <h5 id="outdoor">Outdoor &amp; Garden</h5>
     <p class="muted">Planters, watering cans, and outdoor textiles.</p>
 
     <section id="contact">
+      <!-- A11y TODO (Headings): Turn this “Contact” label into a heading (<h2>/<h3>) instead of a styled div. -->
       <div class="section-title">Contact</div>
       <p>
         Email us at
@@ -167,6 +200,10 @@
         const email = form.elements.email.value.trim();
         const errors = document.getElementById("errors");
 
+        // A11y TODO (Validation + ARIA):
+        // - Set aria-invalid="true" on invalid inputs.
+        // - Use aria-describedby to link fields to their error text.
+        // - Ensure #errors has aria-live="polite" so updates are announced.
         if (!name || !email) {
           // Visual-only error, no ARIA, no focus management
           errors.textContent = "Please fill out all required fields.";

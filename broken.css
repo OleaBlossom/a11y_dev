@@ -1,3 +1,5 @@
+/* A11y TODO (Keyboard / Focus): Don’t remove all focus outlines.
+   Instead, define a visible focus style (e.g. outline or box-shadow) so keyboard users can see where they are. */
 /* Remove visible focus indicator globally */
 :focus {
   outline: none;
@@ -11,6 +13,8 @@ body {
   background: #f7f7fb;
 }
 
+/* A11y TODO (Semantic vs Visual): These nav items look like links,
+   but semantics must come from <a> in HTML, not just styling. */
 /* Brand bar with fake links */
 .brand-bar {
   display: flex;
@@ -53,11 +57,13 @@ body {
   margin-top: 6px;
 }
 
+/* A11y TODO (Color & Contrast): Check that this grey meets 4.5:1 contrast against the background. */
 /* Intentionally low contrast for muted text */
 .muted {
   color: #9b9b9b;
 }
 
+/* A11y TODO (Color & Contrast + Button): This CTA background and text should also meet contrast requirements; fix here and use a real button in HTML. */
 /* Fake CTA button with poor contrast */
 .fake-btn {
   display: inline-block;
@@ -75,6 +81,7 @@ body {
   font-size: 14px;
 }
 
+/* A11y TODO (Layout): This is layout-only; refactor to use CSS grid/flex with semantic containers instead of table. */
 /* Layout table misused for structure */
 table.layout {
   width: 100%;
@@ -88,6 +95,7 @@ table.layout td {
   background: #fff;
 }
 
+/* A11y TODO (Headings): This class only styles text; actual heading semantics must be provided in HTML (<h2>, <h3>, …). */
 /* False headings (not semantic) */
 .section-title {
   font-size: 20px;
@@ -132,6 +140,8 @@ table.layout td {
   color: #2f4f6e;
 }
 
+/* A11y TODO (Hit Area + Label): Very small target and no visible text description.
+   Make this a larger button and add a clear text label or aria-label in HTML. */
 /* Tiny icon-only action (small hit area) */
 .icon-btn {
   display: inline-block;
@@ -150,16 +160,20 @@ table.layout td {
   margin-bottom: 12px;
 }
 
+/* A11y TODO (Required fields): This red asterisk should be backed up in HTML with required and/or aria-required="true" so AT users know it’s required. */
 .req {
   color: #c00; /* color-only meaning */
 }
 
+/* A11y TODO (ARIA live): This error style is visual only; pair it with aria-live="polite" or role="alert" in HTML so screen readers get updates. */
 /* Error is visual only, no aria-live */
 .error {
   margin-bottom: 8px;
   color: #c00;
 }
 
+/* A11y TODO (Color-only Status): The dot uses color alone.
+   Combine this with visible text and, if needed, aria-label/aria-describedby on the status element in HTML. */
 /* Warehouse status - color-only indicator */
 .status .dot {
   display: inline-block;
@@ -174,6 +188,7 @@ table.layout td {
   background: #16c116;
 }
 
+/* A11y TODO (Color & Contrast): Footer text is quite light; confirm it meets contrast requirements or darken it. */
 /* Footer with slightly low contrast */
 .site-footer {
   padding: 16px;
