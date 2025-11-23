@@ -129,7 +129,7 @@ body {
 /* Layout & section spacing */
 .container {
   max-width: 1080px;
-  margin: 0 auto 32px; /* bottom margin gives breathing room */
+  margin: 0 auto 32px;
   padding: 24px 16px;
 }
 
