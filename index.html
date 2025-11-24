@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<!-- A11y TODO (Extras: Language): Add lang="en" (or appropriate) on <html> so screen readers use the correct language. -->
-<!-- Intentionally missing lang attribute -->
+<!DOCTYPE html lang="en">
 <html>
   <head>
     <meta charset="UTF-8" />
@@ -9,28 +7,23 @@
     <link rel="stylesheet" href="broken.css" />
   </head>
   <body>
-    <!-- A11y TODO (Extras: Skip link): Add a “Skip to main content” link before the header so keyboard users can jump past navigation. -->
-    <!-- No skip link on purpose -->
+    <a href="">Skip to main content</a>
 
     <header class="site-header">
       <nav class="brand-bar">
-        <div class="brand">Everyday Supply</div>
+        <a href="#" class="brand">Supply</a>
 
         <!-- A11y TODO (Semantic HTML + Keyboard): Replace span + onclick with real <a href="#…"> links so they’re focusable and announced as links. -->
         <!-- Intentionally NOT real links; spans with onclick -->
-        <div class="nav-right">
-          <span class="nav-link" onclick="location.hash='#new'">New</span>
-          <span class="nav-link" onclick="location.hash='#kitchen'">
-            Kitchen
-          </span>
-          <span class="nav-link" onclick="location.hash='#bath'">Bath</span>
-          <span class="nav-link" onclick="location.hash='#outdoor'">
-            Outdoor
-          </span>
-          <span class="nav-link" onclick="location.hash='#contact'">
+        <ul class="nav-right">
+          <li class="nav-link"><a href="#new">New</a></li>
+          <li class="nav-link"><a href="#kitchen">Kitchen</a></li>
+          <li class="nav-link"><a href='#bath'>Bath</a></li>
+          <li class="nav-link"><a href='#outdoor'>            Outdoor</li>
+          <li class="nav-link"><a href='#contact'>
             Contact
-          </span>
-        </div>
+          </li>
+        </ul>
       </nav>
 
       <div class="hero" id="home">
@@ -95,7 +88,7 @@
               />
               <!-- A11y TODO (Headings): Check heading levels so product titles fit logically under the page’s heading structure. -->
               <!-- Heading level jump is intentional: first heading on page is h2, now h3 in a card -->
-              <h3 class="p-name">Champagne Flutes</h3>
+              <h3 class="p-name"><div lang="fr">Champagne</div> Flutes</h3>
 
               <!-- A11y TODO (ARIA: price meaning): Consider using aria-label on the spans, e.g. aria-label="Old price 39 euros" and aria-label="Current price 29 euros", so the price meaning is clear. -->
               <p class="price">
